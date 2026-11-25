@@ -21,9 +21,13 @@ export interface CandidaturaItem {
   nombre: string;
   cargo: string;
   departamento: string;
+  ci?: string;
+  plancha?: string;
+  distintivo?: string;
   foto?: string;
   propuesta?: string;
   plan?: string;
+  lema?: string;
 }
 
 export interface ComunicadoItem {

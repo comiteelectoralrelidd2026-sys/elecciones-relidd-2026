@@ -55,5 +55,66 @@ export const DEFAULT_DOCUMENTS: DocumentItem[] = [
   { t: "Resoluciones y actas", d: "Se publicarán aquí", archivo: null }
 ];
 
-export const DEFAULT_CANDIDATURAS: CandidaturaItem[] = [];
+export const DEFAULT_CANDIDATURAS: CandidaturaItem[] = [
+  {
+    tipo: 'Plancha nacional',
+    plancha: 'INTEGRA',
+    nombre: 'Verónica Peralta Costas',
+    cargo: 'Presidenta',
+    ci: '14313336',
+    departamento: 'Nacional',
+    foto: '/img/candidatos/veronica-peralta.jpeg',
+    distintivo: '/img/candidatos/distintivo-integra.jpeg',
+    plan: '/docs/plan-de-trabajo-nacional-integra.pdf',
+    propuesta: 'Consolidar la institucionalidad, cohesión y proyección nacional de la RELIDD mediante la implementación efectiva de su nuevo Estatuto Orgánico, articulando acciones estratégicas de incidencia pública, investigación, formación continua y alianzas sostenibles.'
+  },
+  {
+    tipo: 'Plancha nacional',
+    plancha: 'INTEGRA',
+    nombre: "O'malley Aaron Encinas Gomez",
+    cargo: 'Vicepresidente',
+    ci: '13165133',
+    departamento: 'Nacional',
+    foto: '/img/candidatos/omalley-encinas.jpeg',
+    distintivo: '/img/candidatos/distintivo-integra.jpeg',
+    plan: '/docs/plan-de-trabajo-nacional-integra.pdf',
+    propuesta: 'Coordinación ejecutiva y fortalecimiento de liderazgos democráticos en las coordinaciones departamentales.'
+  },
+  {
+    tipo: 'Plancha nacional',
+    plancha: 'INTEGRA',
+    nombre: 'Maria Carla Arancibia Quispe',
+    cargo: 'Secretaria General',
+    ci: '7538288',
+    departamento: 'Nacional',
+    foto: '/img/candidatos/maria-arancibia.jpeg',
+    distintivo: '/img/candidatos/distintivo-integra.jpeg',
+    plan: '/docs/plan-de-trabajo-nacional-integra.pdf',
+    propuesta: 'Censo Nacional de Membresía, actualización del RIDAM y gestión documental transparente.'
+  },
+  {
+    tipo: 'Plancha nacional',
+    plancha: 'INTEGRA',
+    nombre: 'Mihaela Victoria Gareca Fernández',
+    cargo: 'Tesorera',
+    ci: '4074239',
+    departamento: 'Nacional',
+    foto: '/img/candidatos/mihaela-gareca.jpeg',
+    distintivo: '/img/candidatos/distintivo-integra.jpeg',
+    plan: '/docs/plan-de-trabajo-nacional-integra.pdf',
+    propuesta: 'Planificación presupuestaria anual, rendición de cuentas y gestión de fondos para proyectos de incidencia.'
+  },
+  {
+    tipo: 'Coordinación Departamental',
+    nombre: 'Paola Andrea Montecinos Rodriguez',
+    cargo: 'Coordinadora Departamental',
+    ci: '12661336',
+    departamento: 'Santa Cruz',
+    foto: '/img/candidatos/paola-montecinos.jpg',
+    distintivo: '/img/candidatos/distintivo-santacruz.png',
+    plan: '/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf',
+    lema: 'Conectar generaciones, formar liderazgos e impulsar la incidencia',
+    propuesta: 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana.'
+  }
+];
 export const DEFAULT_COMUNICADOS: ComunicadoItem[] = [];

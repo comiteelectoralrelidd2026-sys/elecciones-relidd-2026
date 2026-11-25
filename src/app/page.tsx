@@ -457,31 +457,162 @@ export default function HomePage() {
 
           <div id="cands">
             {candidaturas.length > 0 ? (
-              <div className="grid-c">
-                {candidaturas.map((cand, idx) => (
-                  <article key={cand.id || idx} className="cand">
-                    {cand.foto ? (
-                      <img src={cand.foto} alt={`Foto de ${cand.nombre}`} loading="lazy" />
-                    ) : (
-                      <div className="noimg">
-                        <svg><use href="#i-users"/></svg>
+              <div className="space-y-12">
+                {/* PLANCHAS NACIONALES */}
+                {candidaturas.some(c => c.tipo === 'Plancha nacional') && (
+                  <div className="space-y-6">
+                    <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-red-100 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+                      <div className="flex items-center gap-5">
+                        <img 
+                          src="/img/candidatos/distintivo-integra.jpeg" 
+                          alt="Distintivo Plancha INTEGRA" 
+                          className="h-20 w-auto object-contain rounded-2xl bg-white p-1 border border-gray-100 shadow-sm"
+                        />
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-bold uppercase tracking-wider bg-red-100 text-relidd-red px-2.5 py-0.5 rounded-full">
+                              Plancha Nacional
+                            </span>
+                            <span className="text-xs font-bold text-gray-400">·</span>
+                            <span className="text-xs font-semibold text-gray-500">Gestión 2027</span>
+                          </div>
+                          <h3 className="text-2xl sm:text-3xl font-black text-gray-900 mt-1 m-0">
+                            INTEGRA
+                          </h3>
+                          <p className="text-xs sm:text-sm text-gray-600 m-0 mt-1">
+                            Fórmula electoral para la representación y directiva nacional de la RELIDD.
+                          </p>
+                        </div>
                       </div>
-                    )}
-                    <div>
-                      <small>{cand.tipo || ""}</small>
-                      <h3>{cand.nombre}</h3>
-                      <p className="cg">
-                        {cand.cargo || ""}{cand.departamento ? ` · ${cand.departamento}` : ""}
-                      </p>
-                      <p>{cand.propuesta || ""}</p>
-                      {cand.plan && (
-                        <a className="btn btn-sm mt-2" target="_blank" rel="noopener" href={cand.plan}>
-                          Plan de trabajo
-                        </a>
-                      )}
+                      <a 
+                        href="/docs/plan-de-trabajo-nacional-integra.pdf" 
+                        target="_blank" 
+                        rel="noopener" 
+                        className="btn btn-red whitespace-nowrap self-stretch md:self-auto justify-center"
+                      >
+                        <svg><use href="#i-doc"/></svg> Plan de Trabajo Institucional
+                      </a>
                     </div>
-                  </article>
-                ))}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {candidaturas.filter(c => c.tipo === 'Plancha nacional').map((cand, idx) => (
+                        <article key={cand.id || idx} className="cand flex flex-col justify-between">
+                          <div>
+                            {cand.foto ? (
+                              <img src={cand.foto} alt={`Foto de ${cand.nombre}`} loading="lazy" />
+                            ) : (
+                              <div className="noimg">
+                                <svg><use href="#i-users"/></svg>
+                              </div>
+                            )}
+                            <div className="p-4 space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-[11px] font-bold text-relidd-red uppercase tracking-wider">
+                                  {cand.cargo}
+                                </span>
+                                {cand.ci && (
+                                  <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
+                                    CI: {cand.ci}
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="text-base font-black text-gray-900 m-0">
+                                {cand.nombre}
+                              </h4>
+                              {cand.propuesta && (
+                                <p className="text-xs text-gray-600 line-clamp-3 m-0">
+                                  {cand.propuesta}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* COORDINACIONES DEPARTAMENTALES */}
+                {candidaturas.some(c => c.tipo === 'Coordinación Departamental') && (
+                  <div className="space-y-6 pt-4 border-t border-gray-100">
+                    <div className="flex items-center gap-2">
+                      <i className="bar g"></i>
+                      <h3 className="text-xl sm:text-2xl font-black text-gray-900 m-0">
+                        Coordinaciones Departamentales
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {candidaturas.filter(c => c.tipo === 'Coordinación Departamental').map((cand, idx) => (
+                        <article key={cand.id || idx} className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+                          <div className="sm:w-5/12 bg-gray-50 flex items-center justify-center p-2">
+                            {cand.foto ? (
+                              <img 
+                                src={cand.foto} 
+                                alt={`Foto de ${cand.nombre}`} 
+                                loading="lazy" 
+                                className="w-full h-64 sm:h-full object-cover rounded-2xl"
+                              />
+                            ) : (
+                              <div className="w-full h-48 flex items-center justify-center text-gray-400">
+                                <svg><use href="#i-users"/></svg>
+                              </div>
+                            )}
+                          </div>
+                          <div className="sm:w-7/12 p-6 flex flex-col justify-between space-y-3">
+                            <div className="space-y-2">
+                              {cand.distintivo && (
+                                <img 
+                                  src={cand.distintivo} 
+                                  alt="Distintivo Departamental" 
+                                  className="h-12 w-auto object-contain mb-1"
+                                />
+                              )}
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] font-bold text-relidd-green uppercase tracking-wider bg-green-50 text-green-800 px-2.5 py-0.5 rounded-full">
+                                  {cand.departamento}
+                                </span>
+                                {cand.ci && (
+                                  <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
+                                    CI: {cand.ci}
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="text-lg font-black text-gray-900 m-0">
+                                {cand.nombre}
+                              </h4>
+                              <p className="text-xs font-bold text-relidd-red m-0">
+                                {cand.cargo}
+                              </p>
+                              {cand.lema && (
+                                <p className="text-xs italic font-semibold text-gray-700 m-0">
+                                  &ldquo;{cand.lema}&rdquo;
+                                </p>
+                              )}
+                              {cand.propuesta && (
+                                <p className="text-xs text-gray-600 m-0">
+                                  {cand.propuesta}
+                                </p>
+                              )}
+                            </div>
+                            {cand.plan && (
+                              <div className="pt-2">
+                                <a 
+                                  className="btn btn-sm" 
+                                  target="_blank" 
+                                  rel="noopener" 
+                                  href={cand.plan}
+                                >
+                                  <svg><use href="#i-doc"/></svg> Plan de trabajo
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="vacio">
