@@ -48,6 +48,8 @@ export const DEFAULT_CALENDAR: CalendarItem[] = [
 
 export const DEFAULT_DOCUMENTS: DocumentItem[] = [
   { t: "Padrón Electoral Oficial RELIDD", d: "Padrón definitivo publicado el 9 de noviembre de 2026. Verifica con tu carnet de identidad.", archivo: "/docs/padron-electoral-definitivo.pdf", estado: "Oficial" },
+  { t: "Plan de Trabajo · Plancha Nacional INTEGRA", d: "Plan Institucional de Trabajo y propuesta programática de la fórmula nacional INTEGRA (Gestión 2027). Presidencia: Verónica Peralta Costas.", archivo: "/docs/plan-de-trabajo-nacional-integra.pdf", estado: "Oficial" },
+  { t: "Plan de Trabajo · Coordinación Departamental Santa Cruz", d: "Propuesta de trabajo departamental presentada por la candidata Paola Andrea Montecinos Rodriguez.", archivo: "/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf", estado: "Oficial" },
   { t: "Convocatoria Electoral 2026", d: "Convocatoria N.º 001/2026 · Gestión 2027", archivo: "/docs/convocatoria-electoral-2026.pdf" },
   { t: "Reglamento Electoral", d: "Texto en revisión (Proyecto)", archivo: "/docs/proyecto-reglamento-electoral.pdf", estado: "Proyecto" },
   { t: "Cronograma Electoral", d: "Disponible en esta página, sección Calendario", archivo: "#calendario" },

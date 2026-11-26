@@ -458,161 +458,359 @@ export default function HomePage() {
           <div id="cands">
             {candidaturas.length > 0 ? (
               <div className="space-y-12">
-                {/* PLANCHAS NACIONALES */}
-                {candidaturas.some(c => c.tipo === 'Plancha nacional') && (
-                  <div className="space-y-6">
-                    <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-red-100 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
-                      <div className="flex items-center gap-5">
-                        <img 
-                          src="/img/candidatos/distintivo-integra.jpeg" 
-                          alt="Distintivo Plancha INTEGRA" 
-                          className="h-20 w-auto object-contain rounded-2xl bg-white p-1 border border-gray-100 shadow-sm"
-                        />
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider bg-red-100 text-relidd-red px-2.5 py-0.5 rounded-full">
-                              Plancha Nacional
+                {/* Helper functions and calculations */}
+                {(() => {
+                  const cargoOrder: Record<string, number> = {
+                    'Presidenta': 1,
+                    'Presidente': 1,
+                    'Vicepresidente': 2,
+                    'Vicepresidenta': 2,
+                    'Secretaria General': 3,
+                    'Secretario General': 3,
+                    'Tesorera': 4,
+                    'Tesorero': 4
+                  };
+
+                  const getCandidatePhoto = (c: { nombre: string; foto?: string }) => {
+                    if (c.foto) return c.foto;
+                    const n = c.nombre.toLowerCase();
+                    if (n.includes('verónica') || n.includes('veronica')) return '/img/candidatos/veronica-peralta.jpeg';
+                    if (n.includes('omalley') || n.includes("o'malley")) return '/img/candidatos/omalley-encinas.jpeg';
+                    if (n.includes('carla') || n.includes('arancibia')) return '/img/candidatos/maria-arancibia.jpeg';
+                    if (n.includes('mihaela') || n.includes('gareca')) return '/img/candidatos/mihaela-gareca.jpeg';
+                    if (n.includes('paola') || n.includes('montecinos')) return '/img/candidatos/paola-montecinos.jpg';
+                    return '';
+                  };
+
+                  const planchasNacionales = candidaturas.filter(c => c.tipo === 'Plancha nacional');
+                  const sortedNacionalCands = [...planchasNacionales].sort((a, b) => {
+                    const orderA = cargoOrder[a.cargo] || 99;
+                    const orderB = cargoOrder[b.cargo] || 99;
+                    return orderA - orderB;
+                  });
+
+                  const candidaturasDept = candidaturas.filter(c => c.tipo === 'Coordinación Departamental');
+                  const candSantaCruz = candidaturasDept.find(c => c.departamento?.toLowerCase().includes('santa cruz')) || candidaturasDept[0];
+                  const otrasCandsDept = candidaturasDept.filter(c => c !== candSantaCruz);
+
+                  return (
+                    <>
+                      {/* ======================================================== */}
+                      {/* BLOQUE 1: CANDIDATURA A PLANCHA NACIONAL                 */}
+                      {/* ======================================================== */}
+                      {sortedNacionalCands.length > 0 && (
+                        <div className="space-y-6">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-red-200 pb-3">
+                            <div className="flex items-center gap-3">
+                              <span className="w-3.5 h-8 bg-relidd-red rounded-full inline-block shrink-0"></span>
+                              <div>
+                                <span className="text-xs font-black uppercase tracking-wider text-relidd-red">
+                                  Ámbito Nacional · Elecciones RELIDD 2026
+                                </span>
+                                <h3 className="text-2xl sm:text-3xl font-black text-gray-900 m-0">
+                                  Candidatura a Plancha Nacional
+                                </h3>
+                              </div>
+                            </div>
+                            <span className="text-xs font-black bg-red-100 text-relidd-red px-3.5 py-1.5 rounded-full border border-red-200 self-start sm:self-auto">
+                              Plancha Oficial: INTEGRA
                             </span>
-                            <span className="text-xs font-bold text-gray-400">·</span>
-                            <span className="text-xs font-semibold text-gray-500">Gestión 2027</span>
                           </div>
-                          <h3 className="text-2xl sm:text-3xl font-black text-gray-900 mt-1 m-0">
-                            INTEGRA
-                          </h3>
-                          <p className="text-xs sm:text-sm text-gray-600 m-0 mt-1">
-                            Fórmula electoral para la representación y directiva nacional de la RELIDD.
-                          </p>
+
+                          {/* Tarjeta Contenedora Principal de la Plancha */}
+                          <div className="bg-white rounded-3xl border-2 border-red-100 shadow-md p-6 sm:p-8 space-y-8">
+                            
+                            {/* Cabecera de la Plancha: Distintivo Oficial + Documento Descargable */}
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-gradient-to-br from-red-50/80 via-white to-amber-50/40 p-6 sm:p-7 rounded-2xl border-2 border-red-200 shadow-sm">
+                              
+                              {/* Distintivo Oficial de la Plancha */}
+                              <div className="lg:col-span-4 flex flex-col items-center bg-white p-4 rounded-2xl border-2 border-red-200 shadow-md text-center">
+                                <span className="text-[11px] font-black uppercase tracking-wider text-relidd-red mb-2 bg-red-50 px-3 py-0.5 rounded-full border border-red-200">
+                                  Distintivo Oficial de la Plancha
+                                </span>
+                                <div className="h-32 w-full flex items-center justify-center p-2 bg-white rounded-xl">
+                                  <img 
+                                    src="/img/candidatos/distintivo-integra.jpeg" 
+                                    alt="Distintivo Oficial Plancha INTEGRA" 
+                                    className="max-h-28 max-w-full object-contain"
+                                  />
+                                </div>
+                                <span className="text-lg font-black text-gray-900 mt-1">Plancha «INTEGRA»</span>
+                                <span className="text-xs text-gray-500 font-semibold">Directiva Nacional · Gestión 2027</span>
+                              </div>
+
+                              {/* Información y Descarga del Plan de Trabajo Institucional */}
+                              <div className="lg:col-span-8 space-y-4">
+                                <div>
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <span className="text-xs font-bold uppercase tracking-wider bg-white text-relidd-red px-2.5 py-0.5 rounded-full border border-red-200">
+                                      Documento Institucional Oficial
+                                    </span>
+                                    <span className="text-xs font-bold text-gray-400">·</span>
+                                    <span className="text-xs font-semibold text-gray-600">Formato PDF</span>
+                                  </div>
+                                  <h4 className="text-xl sm:text-2xl font-black text-gray-900 m-0">
+                                    Plan de Trabajo · Plancha Nacional INTEGRA
+                                  </h4>
+                                  <p className="text-sm text-gray-700 m-0 mt-2 leading-relaxed">
+                                    Propuesta programática institucional y plan de acción para consolidar la institucionalidad, cohesión y proyección nacional de la RELIDD mediante la implementación efectiva de su nuevo Estatuto Orgánico.
+                                  </p>
+                                </div>
+
+                                {/* Botones de acción directa con download */}
+                                <div className="flex flex-wrap items-center gap-3 pt-2">
+                                  <a 
+                                    href="/docs/plan-de-trabajo-nacional-integra.pdf" 
+                                    download="Plan_de_Trabajo_Plancha_INTEGRA_RELIDD_2026.pdf"
+                                    className="btn btn-red shadow-md flex items-center gap-2 text-sm font-bold px-5 py-3 hover:scale-[1.02] transition"
+                                  >
+                                    <svg className="w-5 h-5"><use href="#i-dl"/></svg>
+                                    <span>Descargar Plan de Trabajo (PDF)</span>
+                                  </a>
+                                  <a 
+                                    href="/docs/plan-de-trabajo-nacional-integra.pdf" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="btn btn-line bg-white flex items-center gap-2 text-sm font-bold px-4 py-3 hover:bg-red-50 transition"
+                                  >
+                                    <svg className="w-5 h-5"><use href="#i-eye"/></svg>
+                                    <span>Ver documento en línea</span>
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Sub-bloque: Integrantes de la Plancha */}
+                            <div>
+                              <div className="flex items-center justify-between mb-4 border-b border-gray-100 pb-2">
+                                <div className="flex items-center gap-2">
+                                  <svg className="w-5 h-5 text-relidd-red"><use href="#i-users"/></svg>
+                                  <h4 className="text-lg sm:text-xl font-black text-gray-900 m-0">
+                                    Integrantes de la Plancha INTEGRA
+                                  </h4>
+                                </div>
+                                <span className="text-xs font-bold text-gray-500">4 postulaciones oficiales</span>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                {sortedNacionalCands.map((cand, idx) => {
+                                  const photoSrc = getCandidatePhoto(cand);
+                                  return (
+                                    <article key={cand.id || idx} className="bg-white rounded-2xl border-2 border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md hover:border-red-200 transition">
+                                      <div>
+                                        <div className="h-64 sm:h-56 w-full overflow-hidden bg-gray-50 relative border-b border-gray-100">
+                                          {photoSrc ? (
+                                            <img 
+                                              src={photoSrc} 
+                                              alt={`Foto de ${cand.nombre}`} 
+                                              className="w-full h-full object-cover object-top" 
+                                              loading="lazy" 
+                                            />
+                                          ) : (
+                                            <div className="w-full h-full flex items-center justify-center text-gray-300">
+                                              <svg className="w-12 h-12"><use href="#i-users"/></svg>
+                                            </div>
+                                          )}
+                                        </div>
+                                        <div className="p-4 space-y-2">
+                                          <div className="flex items-center justify-between gap-1">
+                                            <span className="text-[11px] font-black text-relidd-red uppercase tracking-wider bg-red-50 px-2 py-0.5 rounded border border-red-100">
+                                              {cand.cargo}
+                                            </span>
+                                            {cand.ci && (
+                                              <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
+                                                CI: {cand.ci}
+                                              </span>
+                                            )}
+                                          </div>
+                                          <h5 className="text-base font-black text-gray-900 m-0 leading-tight">
+                                            {cand.nombre}
+                                          </h5>
+                                          {cand.propuesta && (
+                                            <p className="text-xs text-gray-600 line-clamp-3 m-0 leading-relaxed pt-1">
+                                              {cand.propuesta}
+                                            </p>
+                                          )}
+                                        </div>
+                                      </div>
+                                      <div className="p-4 pt-0">
+                                        <a 
+                                          href="/docs/plan-de-trabajo-nacional-integra.pdf" 
+                                          download="Plan_de_Trabajo_Plancha_INTEGRA_RELIDD_2026.pdf" 
+                                          className="btn btn-sm btn-line w-full justify-center flex items-center gap-1.5 text-xs font-bold hover:bg-red-50"
+                                        >
+                                          <svg className="w-3.5 h-3.5"><use href="#i-dl"/></svg>
+                                          <span>Descargar Plan (PDF)</span>
+                                        </a>
+                                      </div>
+                                    </article>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                      <a 
-                        href="/docs/plan-de-trabajo-nacional-integra.pdf" 
-                        target="_blank" 
-                        rel="noopener" 
-                        className="btn btn-red whitespace-nowrap self-stretch md:self-auto justify-center"
-                      >
-                        <svg><use href="#i-doc"/></svg> Plan de Trabajo Institucional
-                      </a>
-                    </div>
+                      )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                      {candidaturas.filter(c => c.tipo === 'Plancha nacional').map((cand, idx) => (
-                        <article key={cand.id || idx} className="cand flex flex-col justify-between">
-                          <div>
-                            {cand.foto ? (
-                              <img src={cand.foto} alt={`Foto de ${cand.nombre}`} loading="lazy" />
-                            ) : (
-                              <div className="noimg">
-                                <svg><use href="#i-users"/></svg>
-                              </div>
-                            )}
-                            <div className="p-4 space-y-2">
-                              <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-bold text-relidd-red uppercase tracking-wider">
-                                  {cand.cargo}
+                      {/* ======================================================== */}
+                      {/* BLOQUE 2: CANDIDATURA DEPARTAMENTAL SANTA CRUZ          */}
+                      {/* ======================================================== */}
+                      {candSantaCruz && (
+                        <div className="space-y-6 pt-4">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-green-200 pb-3">
+                            <div className="flex items-center gap-3">
+                              <span className="w-3.5 h-8 bg-relidd-green rounded-full inline-block shrink-0"></span>
+                              <div>
+                                <span className="text-xs font-black uppercase tracking-wider text-green-800">
+                                  Ámbito Departamental · Elecciones RELIDD 2026
                                 </span>
-                                {cand.ci && (
-                                  <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
-                                    CI: {cand.ci}
-                                  </span>
-                                )}
+                                <h3 className="text-2xl sm:text-3xl font-black text-gray-900 m-0">
+                                  Candidatura a la Coordinación Departamental de Santa Cruz
+                                </h3>
                               </div>
-                              <h4 className="text-base font-black text-gray-900 m-0">
-                                {cand.nombre}
-                              </h4>
-                              {cand.propuesta && (
-                                <p className="text-xs text-gray-600 line-clamp-3 m-0">
-                                  {cand.propuesta}
-                                </p>
-                              )}
+                            </div>
+                            <span className="text-xs font-black bg-green-100 text-green-800 px-3.5 py-1.5 rounded-full border border-green-200 self-start sm:self-auto">
+                              Coordinación Santa Cruz
+                            </span>
+                          </div>
+
+                          <div className="bg-white rounded-3xl border-2 border-green-200 shadow-md p-6 sm:p-8 space-y-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                              
+                              {/* Fotografía de la candidata */}
+                              <div className="lg:col-span-4 flex flex-col items-center">
+                                <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-md border-2 border-green-100 bg-gray-50">
+                                  <img 
+                                    src={getCandidatePhoto(candSantaCruz) || "/img/candidatos/paola-montecinos.jpg"} 
+                                    alt="Foto de Paola Andrea Montecinos Rodriguez" 
+                                    className="w-full h-80 sm:h-96 object-cover object-top" 
+                                    loading="lazy"
+                                  />
+                                </div>
+                                <span className="text-xs font-bold text-gray-500 mt-2.5">
+                                  Fotografía Oficial · Candidata Santa Cruz
+                                </span>
+                              </div>
+
+                              {/* Información, distintivo y descarga */}
+                              <div className="lg:col-span-8 space-y-5">
+                                
+                                {/* Cabecera con datos y Distintivo Oficial */}
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gray-50 p-5 rounded-2xl border border-gray-200">
+                                  <div className="space-y-1">
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <span className="text-xs font-black uppercase tracking-wider bg-green-100 text-green-800 px-3 py-0.5 rounded-full border border-green-200">
+                                        Santa Cruz
+                                      </span>
+                                      {candSantaCruz.ci && (
+                                        <span className="text-xs font-bold bg-white text-gray-800 px-2.5 py-0.5 rounded-full border border-gray-200">
+                                          CI: {candSantaCruz.ci}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <h4 className="text-2xl sm:text-3xl font-black text-gray-900 m-0">
+                                      {candSantaCruz.nombre}
+                                    </h4>
+                                    <p className="text-sm font-bold text-relidd-green m-0">
+                                      {candSantaCruz.cargo || 'Candidata a Coordinadora Departamental'}
+                                    </p>
+                                  </div>
+
+                                  {/* Distintivo Oficial Departamental */}
+                                  <div className="flex flex-col items-center bg-white p-3 rounded-xl border border-green-200 shadow-sm shrink-0 text-center">
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-green-800 mb-1">
+                                      Distintivo Oficial
+                                    </span>
+                                    <img 
+                                      src="/img/candidatos/distintivo-santacruz.png" 
+                                      alt="Distintivo Oficial RELIDD Santa Cruz" 
+                                      className="h-16 w-auto object-contain"
+                                    />
+                                  </div>
+                                </div>
+
+                                {/* Lema */}
+                                <div className="p-4 bg-green-50/80 rounded-2xl border border-green-200">
+                                  <span className="text-[11px] font-black uppercase tracking-wider text-green-800 block mb-1">
+                                    Lema Oficial de Campaña:
+                                  </span>
+                                  <p className="text-base font-bold italic text-green-950 m-0">
+                                    &ldquo;{candSantaCruz.lema || 'Conectar generaciones, formar liderazgos e impulsar la incidencia'}&rdquo;
+                                  </p>
+                                </div>
+
+                                {/* Propuesta */}
+                                <div className="space-y-1.5">
+                                  <h5 className="text-xs font-bold uppercase tracking-wider text-gray-500 m-0">
+                                    Eje de Propuesta Departamental:
+                                  </h5>
+                                  <p className="text-sm text-gray-700 leading-relaxed m-0">
+                                    {candSantaCruz.propuesta || 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana.'}
+                                  </p>
+                                </div>
+
+                                {/* Descarga del Plan de Trabajo Departamental */}
+                                <div className="p-5 bg-gradient-to-r from-green-50 via-white to-white rounded-2xl border-2 border-green-200 shadow-sm space-y-3">
+                                  <div>
+                                    <div className="flex items-center gap-2 mb-1">
+                                      <span className="text-xs font-bold uppercase tracking-wider bg-white text-green-800 px-2.5 py-0.5 rounded-full border border-green-200">
+                                        Documento Departamental Oficial
+                                      </span>
+                                      <span className="text-xs font-bold text-gray-400">·</span>
+                                      <span className="text-xs font-semibold text-gray-600">Formato PDF</span>
+                                    </div>
+                                    <h5 className="text-base sm:text-lg font-black text-gray-900 m-0 mt-0.5">
+                                      Plan de Trabajo · Coordinación Departamental Santa Cruz
+                                    </h5>
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-3">
+                                    <a 
+                                      href="/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf" 
+                                      download="Plan_de_Trabajo_Santa_Cruz_Paola_Montecinos.pdf"
+                                      className="btn shadow-md flex items-center gap-2 text-sm font-bold px-5 py-3 hover:scale-[1.02] transition"
+                                      style={{ backgroundColor: '#007A3D' }}
+                                    >
+                                      <svg className="w-5 h-5"><use href="#i-dl"/></svg>
+                                      <span>Descargar Plan Departamental (PDF)</span>
+                                    </a>
+                                    <a 
+                                      href="/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf" 
+                                      target="_blank" 
+                                      rel="noopener noreferrer"
+                                      className="btn btn-line bg-white flex items-center gap-2 text-sm font-bold px-4 py-3 hover:bg-green-50 transition"
+                                      style={{ color: '#007A3D', borderColor: '#007A3D' }}
+                                    >
+                                      <svg className="w-5 h-5"><use href="#i-eye"/></svg>
+                                      <span>Ver documento en línea</span>
+                                    </a>
+                                  </div>
+                                </div>
+
+                              </div>
                             </div>
                           </div>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                        </div>
+                      )}
 
-                {/* COORDINACIONES DEPARTAMENTALES */}
-                {candidaturas.some(c => c.tipo === 'Coordinación Departamental') && (
-                  <div className="space-y-6 pt-4 border-t border-gray-100">
-                    <div className="flex items-center gap-2">
-                      <i className="bar g"></i>
-                      <h3 className="text-xl sm:text-2xl font-black text-gray-900 m-0">
-                        Coordinaciones Departamentales
-                      </h3>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {candidaturas.filter(c => c.tipo === 'Coordinación Departamental').map((cand, idx) => (
-                        <article key={cand.id || idx} className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
-                          <div className="sm:w-5/12 bg-gray-50 flex items-center justify-center p-2">
-                            {cand.foto ? (
-                              <img 
-                                src={cand.foto} 
-                                alt={`Foto de ${cand.nombre}`} 
-                                loading="lazy" 
-                                className="w-full h-64 sm:h-full object-cover rounded-2xl"
-                              />
-                            ) : (
-                              <div className="w-full h-48 flex items-center justify-center text-gray-400">
-                                <svg><use href="#i-users"/></svg>
-                              </div>
-                            )}
+                      {/* Otras Coordinaciones Departamentales (si las hubiera) */}
+                      {otrasCandsDept.length > 0 && (
+                        <div className="space-y-6 pt-6 border-t border-gray-100">
+                          <h4 className="text-xl font-black text-gray-900">
+                            Otras Coordinaciones Departamentales
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {otrasCandsDept.map((cand, idx) => (
+                              <article key={cand.id || idx} className="bg-white rounded-2xl border border-gray-200 p-5 space-y-3">
+                                <h5 className="text-base font-bold text-gray-900">{cand.nombre}</h5>
+                                <p className="text-xs text-gray-600">{cand.cargo} · {cand.departamento}</p>
+                              </article>
+                            ))}
                           </div>
-                          <div className="sm:w-7/12 p-6 flex flex-col justify-between space-y-3">
-                            <div className="space-y-2">
-                              {cand.distintivo && (
-                                <img 
-                                  src={cand.distintivo} 
-                                  alt="Distintivo Departamental" 
-                                  className="h-12 w-auto object-contain mb-1"
-                                />
-                              )}
-                              <div className="flex items-center gap-2">
-                                <span className="text-[11px] font-bold text-relidd-green uppercase tracking-wider bg-green-50 text-green-800 px-2.5 py-0.5 rounded-full">
-                                  {cand.departamento}
-                                </span>
-                                {cand.ci && (
-                                  <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">
-                                    CI: {cand.ci}
-                                  </span>
-                                )}
-                              </div>
-                              <h4 className="text-lg font-black text-gray-900 m-0">
-                                {cand.nombre}
-                              </h4>
-                              <p className="text-xs font-bold text-relidd-red m-0">
-                                {cand.cargo}
-                              </p>
-                              {cand.lema && (
-                                <p className="text-xs italic font-semibold text-gray-700 m-0">
-                                  &ldquo;{cand.lema}&rdquo;
-                                </p>
-                              )}
-                              {cand.propuesta && (
-                                <p className="text-xs text-gray-600 m-0">
-                                  {cand.propuesta}
-                                </p>
-                              )}
-                            </div>
-                            {cand.plan && (
-                              <div className="pt-2">
-                                <a 
-                                  className="btn btn-sm" 
-                                  target="_blank" 
-                                  rel="noopener" 
-                                  href={cand.plan}
-                                >
-                                  <svg><use href="#i-doc"/></svg> Plan de trabajo
-                                </a>
-                              </div>
-                            )}
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             ) : (
               <div className="vacio">
