@@ -34,6 +34,7 @@ export const DEFAULT_CALENDAR: CalendarItem[] = [
   { f: "17 – 19 nov", ini: "2026-11-17", fin: "2026-11-19", t: "Revisión y verificación de candidaturas", d: "Subsanación de errores formales hasta 48 horas desde la notificación." },
   { f: "20 nov", ini: "2026-11-20", fin: "2026-11-20", t: "Publicación de candidaturas habilitadas e inhabilitadas", d: "Resoluciones fundamentadas de habilitación e inhabilitación." },
   { f: "21 nov – 5 dic", ini: "2026-11-21", fin: "2026-12-05", t: "Campaña electoral", d: "15 días calendario, con acceso equitativo a los canales oficiales." },
+  { f: "24 – 25 nov", ini: "2026-11-24", fin: "2026-11-25", t: "Empadronamiento electoral extraordinario (Apertura excepcional)", d: "Antecedente y medida extraordinaria: Período de 24 horas continuas (24 nov 09:00 a 25 nov 08:59) aprobado mediante Resolución de Asamblea General RELIDD/AGO/Nº004/2026, tras solicitud de nuevos miembros graduados de ESFORDD y membresía habilitada." },
   { f: "24 nov", ini: "2026-11-24", fin: "2026-11-24", t: "Publicación de las reglas del debate nacional", d: "Con anticipación mínima de 5 días." },
   { f: "24 nov – 4 dic", ini: "2026-11-24", fin: "2026-12-04", t: "Acreditación de delegados y observadores", d: "Delegados de candidaturas habilitadas, observadores e Instituciones Moderadoras." },
   { f: "29 nov", ini: "2026-11-29", fin: "2026-11-29", t: "Debate nacional y presentaciones departamentales", d: "Transmisión en vivo, con igualdad de condiciones." },
@@ -48,6 +49,8 @@ export const DEFAULT_CALENDAR: CalendarItem[] = [
 
 export const DEFAULT_DOCUMENTS: DocumentItem[] = [
   { t: "Padrón Electoral Oficial RELIDD", d: "Padrón definitivo publicado el 9 de noviembre de 2026. Verifica con tu carnet de identidad.", archivo: "/docs/padron-electoral-definitivo.pdf", estado: "Oficial" },
+  { t: "Resolución de Asamblea General RELIDD/AGO/Nº004/2026", d: "Aprobación de la apertura extraordinaria del Padrón Electoral (24 a 25 de noviembre de 2026) en favor de nuevos graduados ESFORDD y membresía general habilitada.", archivo: "/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf", estado: "Resolución Oficial" },
+  { t: "Solicitud de Incorporación Excepcional al Padrón Electoral", d: "Antecedente oficial: Nota formal presentada el 16 de noviembre de 2026 por graduados de ESFORDD solicitando su inclusión excepcional al padrón electoral.", archivo: "/docs/solicitud-incorporacion-excepcional-padron.pdf", estado: "Antecedente" },
   { t: "Plan de Trabajo · Plancha Nacional INTEGRA", d: "Plan Institucional de Trabajo y propuesta programática de la fórmula nacional INTEGRA (Gestión 2027). Presidencia: Verónica Peralta Costas.", archivo: "/docs/plan-de-trabajo-nacional-integra.pdf", estado: "Oficial" },
   { t: "Plan de Trabajo · Coordinación Departamental Santa Cruz", d: "Propuesta de trabajo departamental presentada por la candidata Paola Andrea Montecinos Rodriguez.", archivo: "/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf", estado: "Oficial" },
   { t: "Convocatoria Electoral 2026", d: "Convocatoria N.º 001/2026 · Gestión 2027", archivo: "/docs/convocatoria-electoral-2026.pdf" },
@@ -119,4 +122,11 @@ export const DEFAULT_CANDIDATURAS: CandidaturaItem[] = [
     propuesta: 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana.'
   }
 ];
-export const DEFAULT_COMUNICADOS: ComunicadoItem[] = [];
+export const DEFAULT_COMUNICADOS: ComunicadoItem[] = [
+  {
+    fecha: "22 de noviembre de 2026",
+    titulo: "Resolución RELIDD/AGO/Nº004/2026: Conclusión del Empadronamiento Extraordinario",
+    resumen: "La Asamblea General de la RELIDD formalizó la apertura extraordinaria del Padrón Electoral durante 24 horas (24 al 25 de noviembre de 2026) en cumplimiento de los principios de participación democrática y debido proceso, incorporando a los nuevos graduados de ESFORDD y miembros habilitados.",
+    archivo: "/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf"
+  }
+];

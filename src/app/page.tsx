@@ -370,15 +370,55 @@ export default function HomePage() {
                 tag = 'En curso';
               }
 
+              const isExcepcional = item.t?.toLowerCase().includes('extraordinario') || item.t?.toLowerCase().includes('excepcional');
+
               return (
-                <li key={item.id || idx} className={`ev ${est}`}>
+                <li key={item.id || idx} className={`ev ${est} ${isExcepcional ? 'border-amber-300 bg-amber-50/30' : ''}`}>
                   <div className="fe">{item.f}</div>
                   <div className="bd">
-                    <h3>
-                      {item.t}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="m-0">
+                        {item.t}
+                      </h3>
                       {tag && <em className="tag-est">{tag}</em>}
-                    </h3>
-                    <p>{item.d}</p>
+                      {isExcepcional && (
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-300">
+                          Hito Excepcional Realizado
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 mb-0 text-sm text-gray-700 leading-relaxed">{item.d}</p>
+                    {isExcepcional && (
+                      <div className="mt-3 pt-2.5 border-t border-amber-200/70 flex flex-wrap items-center gap-2.5">
+                        <a 
+                          href="/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="btn btn-sm btn-line inline-flex items-center gap-1.5 text-xs font-bold"
+                          style={{ borderColor: '#A40029', color: '#A40029' }}
+                        >
+                          <svg className="w-3.5 h-3.5"><use href="#i-doc"/></svg>
+                          <span>Ver Resolución AGO Nº004/2026</span>
+                        </a>
+                        <a 
+                          href="/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf" 
+                          download="Resolucion_AGO_004_2026_Ampliacion_Padron.pdf"
+                          className="btn btn-sm inline-flex items-center gap-1.5 text-xs font-bold bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
+                        >
+                          <svg className="w-3.5 h-3.5"><use href="#i-dl"/></svg>
+                          <span>Descargar Resolución</span>
+                        </a>
+                        <a 
+                          href="/docs/solicitud-incorporacion-excepcional-padron.pdf" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-gray-600 hover:text-gray-900 underline ml-1"
+                        >
+                          <svg className="w-3 h-3"><use href="#i-eye"/></svg>
+                          <span>Ver carta de solicitud (Antecedente)</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </li>
               );
