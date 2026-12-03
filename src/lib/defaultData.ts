@@ -52,7 +52,7 @@ export const DEFAULT_DOCUMENTS: DocumentItem[] = [
   { t: "Resolución de Asamblea General RELIDD/AGO/Nº004/2026", d: "Aprobación de la apertura extraordinaria del Padrón Electoral (24 a 25 de noviembre de 2026) en favor de nuevos graduados ESFORDD y membresía general habilitada.", archivo: "/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf", estado: "Resolución Oficial" },
   { t: "Solicitud de Incorporación Excepcional al Padrón Electoral", d: "Antecedente oficial: Nota formal presentada el 16 de noviembre de 2026 por graduados de ESFORDD solicitando su inclusión excepcional al padrón electoral.", archivo: "/docs/solicitud-incorporacion-excepcional-padron.pdf", estado: "Antecedente" },
   { t: "Plan de Trabajo · Plancha Nacional INTEGRA", d: "Plan Institucional de Trabajo y propuesta programática de la fórmula nacional INTEGRA (Gestión 2027). Presidencia: Verónica Peralta Costas.", archivo: "/docs/plan-de-trabajo-nacional-integra.pdf", estado: "Oficial" },
-  { t: "Plan de Trabajo · Coordinación Departamental Santa Cruz", d: "Propuesta de trabajo departamental presentada por la candidata Paola Andrea Montecinos Rodriguez.", archivo: "/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf", estado: "Oficial" },
+  { t: "Plan de Trabajo · Coordinación Departamental Santa Cruz", d: "Plan de Trabajo Departamental RELIDD – Santa Cruz (Gestión 2027) presentado por la candidata Paola Andrea Montecinos Rodríguez.", archivo: "/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf?v=2", estado: "Oficial" },
   { t: "Convocatoria Electoral 2026", d: "Convocatoria N.º 001/2026 · Gestión 2027", archivo: "/docs/convocatoria-electoral-2026.pdf" },
   { t: "Reglamento Electoral", d: "Texto en revisión (Proyecto)", archivo: "/docs/proyecto-reglamento-electoral.pdf", estado: "Proyecto" },
   { t: "Cronograma Electoral", d: "Disponible en esta página, sección Calendario", archivo: "#calendario" },
@@ -111,15 +111,15 @@ export const DEFAULT_CANDIDATURAS: CandidaturaItem[] = [
   },
   {
     tipo: 'Coordinación Departamental',
-    nombre: 'Paola Andrea Montecinos Rodriguez',
-    cargo: 'Coordinadora Departamental',
+    nombre: 'Paola Andrea Montecinos Rodríguez',
+    cargo: 'Coordinadora Departamental de Santa Cruz',
     ci: '12661336',
     departamento: 'Santa Cruz',
     foto: '/img/candidatos/paola-montecinos.jpg',
     distintivo: '/img/candidatos/distintivo-santacruz.png',
-    plan: '/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf',
+    plan: '/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf?v=2',
     lema: 'Conectar generaciones, formar liderazgos e impulsar la incidencia',
-    propuesta: 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana.'
+    propuesta: 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana, promoviendo el liderazgo juvenil, el diálogo plural y la construcción colectiva de propuestas para el desarrollo del departamento.'
   }
 ];
 export const DEFAULT_COMUNICADOS: ComunicadoItem[] = [

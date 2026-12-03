@@ -41,14 +41,40 @@ export default function HomePage() {
 
       const unsubDocs = onSnapshot(collection(db, 'documentos'), (snapshot) => {
         if (!snapshot.empty) {
-          const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as DocumentItem));
+          const items = snapshot.docs.map(d => {
+            const item = { id: d.id, ...d.data() } as DocumentItem;
+            const titleLower = (item.t || '').toLowerCase();
+            if (
+              (titleLower.includes('plan de trabajo') && titleLower.includes('santa cruz')) ||
+              (item.archivo && item.archivo.includes('plan-de-trabajo-santa-cruz-paola-montecinos'))
+            ) {
+              return {
+                ...item,
+                d: "Plan de Trabajo Departamental RELIDD – Santa Cruz (Gestión 2027) presentado por la candidata Paola Andrea Montecinos Rodríguez.",
+                archivo: "/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf?v=2",
+                estado: item.estado || "Oficial"
+              };
+            }
+            return item;
+          });
           setDocuments(items);
         }
       }, () => {});
 
       const unsubCandidaturas = onSnapshot(collection(db, 'candidaturas'), (snapshot) => {
         if (!snapshot.empty) {
-          const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as CandidaturaItem));
+          const items = snapshot.docs.map(d => {
+            const item = { id: d.id, ...d.data() } as CandidaturaItem;
+            const nameLower = (item.nombre || '').toLowerCase();
+            if (nameLower.includes('paola') || nameLower.includes('montecinos')) {
+              return {
+                ...item,
+                plan: "/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf?v=2",
+                propuesta: "Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana, promoviendo el liderazgo juvenil, el diálogo plural y la construcción colectiva de propuestas para el desarrollo del departamento."
+              };
+            }
+            return item;
+          });
           setCandidaturas(items);
         }
       }, () => {});
@@ -785,7 +811,7 @@ export default function HomePage() {
                                     Eje de Propuesta Departamental:
                                   </h5>
                                   <p className="text-sm text-gray-700 leading-relaxed m-0">
-                                    {candSantaCruz.propuesta || 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana.'}
+                                    {candSantaCruz.propuesta || 'Fortalecer y posicionar a RELIDD Santa Cruz como un espacio departamental de formación, articulación, participación democrática e incidencia ciudadana, promoviendo el liderazgo juvenil, el diálogo plural y la construcción colectiva de propuestas para el desarrollo del departamento.'}
                                   </p>
                                 </div>
 
@@ -797,15 +823,18 @@ export default function HomePage() {
                                         Documento Departamental Oficial
                                       </span>
                                       <span className="text-xs font-bold text-gray-400">·</span>
-                                      <span className="text-xs font-semibold text-gray-600">Formato PDF</span>
+                                      <span className="text-xs font-semibold text-gray-600">Formato PDF · Gestión 2027</span>
                                     </div>
                                     <h5 className="text-base sm:text-lg font-black text-gray-900 m-0 mt-0.5">
-                                      Plan de Trabajo · Coordinación Departamental Santa Cruz
+                                      Plan de Trabajo Departamental · RELIDD Santa Cruz
                                     </h5>
+                                    <p className="text-xs sm:text-sm text-gray-600 m-0 mt-1.5 leading-relaxed">
+                                      Incluye fundamentación, objetivos, 5 ejes estratégicos (integración y diálogo democrático, formación de nuevos liderazgos, articulación institucional, incidencia ciudadana y comunicación), cronograma referencial e indicadores de cumplimiento.
+                                    </p>
                                   </div>
                                   <div className="flex flex-wrap items-center gap-3">
                                     <a 
-                                      href="/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf" 
+                                      href="/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf?v=2" 
                                       download="Plan_de_Trabajo_Santa_Cruz_Paola_Montecinos.pdf"
                                       className="btn shadow-md flex items-center gap-2 text-sm font-bold px-5 py-3 hover:scale-[1.02] transition"
                                       style={{ backgroundColor: '#007A3D' }}
@@ -814,7 +843,7 @@ export default function HomePage() {
                                       <span>Descargar Plan Departamental (PDF)</span>
                                     </a>
                                     <a 
-                                      href="/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf" 
+                                      href="/docs/plan-de-trabajo-santa-cruz-paola-montecinos.pdf?v=2" 
                                       target="_blank" 
                                       rel="noopener noreferrer"
                                       className="btn btn-line bg-white flex items-center gap-2 text-sm font-bold px-4 py-3 hover:bg-green-50 transition"
