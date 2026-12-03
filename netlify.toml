@@ -1,12 +1,11 @@
 [build]
   command = "npm run build"
-  publish = ".next"
+  publish = "out"
 
 [build.environment]
   NETLIFY_DISABLE_DRAWER = "true"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 [context.production.environment]
   NETLIFY_DISABLE_DRAWER = "true"
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
