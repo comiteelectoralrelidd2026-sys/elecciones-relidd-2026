@@ -5,7 +5,8 @@ export const DEFAULT_CONFIG: SiteConfig = {
   enlaces: {
     empadronamiento: "https://forms.gle/Pbz7cqGfAR4AH59g7",
     inscripcion: "https://forms.gle/REhinASGyFHCvdxB8",
-    votacion: "",
+    votacion: "https://forms.gle/tMaEvo3sHgYmucqJ8",
+    votacionSantaCruz: "https://forms.gle/RqCHJzaxGS4i4NKw5",
     facebook: "",
     instagram: "",
     youtube: ""
@@ -48,7 +49,7 @@ export const DEFAULT_CALENDAR: CalendarItem[] = [
 ];
 
 export const DEFAULT_DOCUMENTS: DocumentItem[] = [
-  { t: "Padrón Electoral Oficial RELIDD", d: "Padrón definitivo publicado el 9 de noviembre de 2026. Verifica con tu carnet de identidad.", archivo: "/docs/padron-electoral-definitivo.pdf", estado: "Oficial" },
+  { t: "Padrón Electoral Oficial RELIDD", d: "Padrón Electoral Definitivo actualizado (75 habilitados y 1 inhabilitado). Verifica con tu carnet de identidad.", archivo: "/docs/padron-electoral-definitivo.pdf?v=2", estado: "Oficial" },
   { t: "Resolución de Asamblea General RELIDD/AGO/Nº004/2026", d: "Aprobación de la apertura extraordinaria del Padrón Electoral (24 a 25 de noviembre de 2026) en favor de nuevos graduados ESFORDD y membresía general habilitada.", archivo: "/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf", estado: "Resolución Oficial" },
   { t: "Solicitud de Incorporación Excepcional al Padrón Electoral", d: "Antecedente oficial: Nota formal presentada el 16 de noviembre de 2026 por graduados de ESFORDD solicitando su inclusión excepcional al padrón electoral.", archivo: "/docs/solicitud-incorporacion-excepcional-padron.pdf", estado: "Antecedente" },
   { t: "Plan de Trabajo · Plancha Nacional INTEGRA", d: "Plan Institucional de Trabajo y propuesta programática de la fórmula nacional INTEGRA (Gestión 2027). Presidencia: Verónica Peralta Costas.", archivo: "/docs/plan-de-trabajo-nacional-integra.pdf", estado: "Oficial" },

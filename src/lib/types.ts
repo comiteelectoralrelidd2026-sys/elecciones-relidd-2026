@@ -44,6 +44,7 @@ export interface SiteConfig {
     empadronamiento: string;
     inscripcion?: string;
     votacion: string;
+    votacionSantaCruz?: string;
     facebook: string;
     instagram: string;
     youtube: string;

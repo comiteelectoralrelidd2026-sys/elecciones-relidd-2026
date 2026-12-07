@@ -28,7 +28,17 @@ export default function HomePage() {
     try {
       const unsubConfig = onSnapshot(doc(db, 'config', 'general'), (docSnap) => {
         if (docSnap.exists()) {
-          setConfig((prev) => ({ ...prev, ...(docSnap.data() as Partial<SiteConfig>) }));
+          const data = docSnap.data() as Partial<SiteConfig>;
+          setConfig((prev) => ({
+            ...prev,
+            ...data,
+            enlaces: {
+              ...prev.enlaces,
+              ...(data.enlaces || {}),
+              votacion: data.enlaces?.votacion || DEFAULT_CONFIG.enlaces.votacion,
+              votacionSantaCruz: data.enlaces?.votacionSantaCruz || DEFAULT_CONFIG.enlaces.votacionSantaCruz,
+            },
+          }));
         }
       }, () => {});
 
@@ -44,6 +54,17 @@ export default function HomePage() {
           const items = snapshot.docs.map(d => {
             const item = { id: d.id, ...d.data() } as DocumentItem;
             const titleLower = (item.t || '').toLowerCase();
+            if (
+              (titleLower.includes('padrón') || titleLower.includes('padron')) &&
+              (titleLower.includes('electoral') || (item.archivo && item.archivo.includes('padron')))
+            ) {
+              return {
+                ...item,
+                d: "Padrón Electoral Definitivo actualizado (75 habilitados y 1 inhabilitado). Verifica con tu carnet de identidad.",
+                archivo: "/docs/padron-electoral-definitivo.pdf?v=2",
+                estado: item.estado || "Oficial"
+              };
+            }
             if (
               (titleLower.includes('plan de trabajo') && titleLower.includes('santa cruz')) ||
               (item.archivo && item.archivo.includes('plan-de-trabajo-santa-cruz-paola-montecinos'))
@@ -136,9 +157,9 @@ export default function HomePage() {
       if (activeEvent.t.toLowerCase().includes('votación') || activeEvent.t.toLowerCase().includes('votacion')) {
         return {
           mensaje: `Etapa en curso: ${activeEvent.t}.`,
-          btnTexto: config.enlaces?.votacion ? "Ir a la plataforma de votación" : "Ver detalles de votación",
-          btnHref: config.enlaces?.votacion || "#votacion",
-          isExternal: !!config.enlaces?.votacion,
+          btnTexto: (config.enlaces?.votacion || config.enlaces?.votacionSantaCruz) ? "Ir a votar ahora" : "Ver detalles de votación",
+          btnHref: "#votacion",
+          isExternal: false,
           aviso: activeEvent.d
         };
       }
@@ -180,7 +201,7 @@ export default function HomePage() {
       isExternal: false,
       aviso: "Gracias por participar y fortalecer la democracia institucional."
     };
-  }, [sortedCalendar, todayStr, isCerrado, config.enlaces?.empadronamiento, config.enlaces?.votacion, config.aviso]);
+  }, [sortedCalendar, todayStr, isCerrado, config.enlaces?.empadronamiento, config.enlaces?.votacion, config.enlaces?.votacionSantaCruz, config.aviso]);
 
   const navItems = [
     { href: '#inicio', id: 'inicio', label: 'Inicio', icon: 'home' },
@@ -908,16 +929,49 @@ export default function HomePage() {
                 </li>
                 <li>El enlace, las credenciales y las instrucciones se comunicarán únicamente por los canales oficiales de RELIDD.</li>
               </ul>
-              {config.enlaces?.votacion ? (
-                <a 
-                  className="btn btn-big" 
-                  id="btn-voto" 
-                  href={config.enlaces.votacion} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                  Ir a la plataforma de votación
-                </a>
+              {config.enlaces?.votacion || config.enlaces?.votacionSantaCruz ? (
+                <div className="space-y-3 mt-4">
+                  <div className="flex flex-wrap gap-3">
+                    {config.enlaces?.votacion && (
+                      <a
+                        className="btn btn-big btn-red shadow-md flex items-center gap-2"
+                        id="btn-voto"
+                        href={config.enlaces.votacion}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <svg className="w-5 h-5"><use href="#i-vote"/></svg>
+                        <span>Votar · Elecciones Nacionales</span>
+                        <svg className="w-4 h-4"><use href="#i-arrow"/></svg>
+                      </a>
+                    )}
+                    {config.enlaces?.votacionSantaCruz && (
+                      <a
+                        className="btn btn-big shadow-md flex items-center gap-2 text-white"
+                        id="btn-voto-scz"
+                        href={config.enlaces.votacionSantaCruz}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ backgroundColor: '#007A3D' }}
+                      >
+                        <svg className="w-5 h-5"><use href="#i-vote"/></svg>
+                        <span>Votar · Departamentales Santa Cruz</span>
+                        <svg className="w-4 h-4"><use href="#i-arrow"/></svg>
+                      </a>
+                    )}
+                  </div>
+                  <div className="pt-1">
+                    <a
+                      href="/docs/padron-electoral-definitivo.pdf?v=2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-relidd-red hover:underline"
+                    >
+                      <svg className="w-4 h-4"><use href="#i-doc"/></svg>
+                      <span>Consultar Padrón Electoral Oficial actualizado (PDF)</span>
+                    </a>
+                  </div>
+                </div>
               ) : (
                 <a className="btn btn-big" id="btn-voto" href="#votacion" aria-disabled="true">
                   Acceso a votación próximamente
