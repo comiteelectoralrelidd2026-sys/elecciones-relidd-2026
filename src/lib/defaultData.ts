@@ -49,6 +49,8 @@ export const DEFAULT_CALENDAR: CalendarItem[] = [
 ];
 
 export const DEFAULT_DOCUMENTS: DocumentItem[] = [
+  { t: "Acta General de Escrutinio · Acta N.º 001/2026", d: "Acta oficial firmada por el Comité Electoral Nacional que aprueba el cómputo de la jornada electoral del 7 de diciembre de 2026 (Plancha INTEGRA: 36 votos / 72,00%; Santa Cruz – Paola Andrea Montecinos Rodríguez: 6 votos / 100,00%).", archivo: "/docs/acta-general-escrutinio-001-2026.pdf", estado: "Acta Oficial" },
+  { t: "Informe de la Jornada Electoral RELIDD 2026", d: "Informe oficial de participación, distribución horaria, verificación técnica del escrutinio, resultados y anexos de apertura y cierre de los formularios de votación (7 de diciembre de 2026).", archivo: "/docs/informe-jornada-electoral-2026.pdf", estado: "Informe Oficial" },
   { t: "Padrón Electoral Oficial RELIDD", d: "Padrón Electoral Definitivo actualizado (75 habilitados y 1 inhabilitado). Verifica con tu carnet de identidad.", archivo: "/docs/padron-electoral-definitivo.pdf?v=2", estado: "Oficial" },
   { t: "Resolución de Asamblea General RELIDD/AGO/Nº004/2026", d: "Aprobación de la apertura extraordinaria del Padrón Electoral (24 a 25 de noviembre de 2026) en favor de nuevos graduados ESFORDD y membresía general habilitada.", archivo: "/docs/resolucion-asamblea-general-004-2026-ampliacion-padron.pdf", estado: "Resolución Oficial" },
   { t: "Solicitud de Incorporación Excepcional al Padrón Electoral", d: "Antecedente oficial: Nota formal presentada el 16 de noviembre de 2026 por graduados de ESFORDD solicitando su inclusión excepcional al padrón electoral.", archivo: "/docs/solicitud-incorporacion-excepcional-padron.pdf", estado: "Antecedente" },
@@ -124,6 +126,18 @@ export const DEFAULT_CANDIDATURAS: CandidaturaItem[] = [
   }
 ];
 export const DEFAULT_COMUNICADOS: ComunicadoItem[] = [
+  {
+    fecha: "7 de diciembre de 2026",
+    titulo: "Acta General de Escrutinio (Acta N.º 001/2026) · Resultados Oficiales",
+    resumen: "El Comité Electoral Nacional aprueba por unanimidad el cómputo oficial de la jornada del 7 de diciembre de 2026: en la elección nacional (participación 66,67%, 50 de 75), la Plancha «INTEGRA» obtuvo 36 votos (72,00%) y voto blanco 14 (28,00%); en Santa Cruz (participación 46,15%, 6 de 13), Paola Andrea Montecinos Rodríguez obtuvo 6 votos (100,00%).",
+    archivo: "/docs/acta-general-escrutinio-001-2026.pdf"
+  },
+  {
+    fecha: "7 de diciembre de 2026",
+    titulo: "Informe de la Jornada Electoral RELIDD 2026",
+    resumen: "Informe técnico y estadístico de la jornada de votación electrónica del 7 de diciembre de 2026: datos de participación y absentismo, distribución por franjas horarias, verificación de confidencialidad del sufragio y capturas de respaldo de apertura y cierre de los instrumentos oficiales.",
+    archivo: "/docs/informe-jornada-electoral-2026.pdf"
+  },
   {
     fecha: "22 de noviembre de 2026",
     titulo: "Resolución RELIDD/AGO/Nº004/2026: Conclusión del Empadronamiento Extraordinario",

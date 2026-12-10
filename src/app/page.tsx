@@ -78,7 +78,14 @@ export default function HomePage() {
             }
             return item;
           });
-          setDocuments(items);
+          const requiredDocs = DEFAULT_DOCUMENTS.slice(0, 2);
+          const missingDocs = requiredDocs.filter(req =>
+            !items.some(it =>
+              (it.archivo && req.archivo && it.archivo.includes(req.archivo)) ||
+              (it.t || '').toLowerCase() === req.t.toLowerCase()
+            )
+          );
+          setDocuments([...missingDocs, ...items]);
         }
       }, () => {});
 
@@ -103,7 +110,14 @@ export default function HomePage() {
       const unsubComunicados = onSnapshot(collection(db, 'comunicados'), (snapshot) => {
         if (!snapshot.empty) {
           const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as ComunicadoItem));
-          setComunicados(items);
+          const requiredComs = DEFAULT_COMUNICADOS.slice(0, 2);
+          const missingComs = requiredComs.filter(req =>
+            !items.some(it =>
+              (it.archivo && req.archivo && it.archivo.includes(req.archivo)) ||
+              (it.titulo || '').toLowerCase() === req.titulo.toLowerCase()
+            )
+          );
+          setComunicados([...missingComs, ...items]);
         }
       }, () => {});
 
@@ -1009,8 +1023,13 @@ export default function HomePage() {
                       {c.archivo && (
                         <div className="acts">
                           <a className="btn btn-sm" target="_blank" rel="noopener" href={c.archivo}>
-                            Ver documento
+                            <svg><use href="#i-eye"/></svg> Ver documento
                           </a>
+                          {c.archivo.includes('.pdf') && (
+                            <a className="btn btn-sm btn-line" href={c.archivo} download>
+                              <svg><use href="#i-dl"/></svg> Descargar
+                            </a>
+                          )}
                         </div>
                       )}
                     </div>
